@@ -1,21 +1,30 @@
 @echo off
-REM YouTube Downloader Desktop Application Launcher
-REM This batch file runs the application with a hidden console window
+REM YouTube Downloader - Desktop Application Launcher
+REM This launcher runs the Python GUI application
 
 setlocal enabledelayedexpansion
 
 REM Get the directory of this batch file
 cd /d "%~dp0"
 
-REM Run the Python script
+REM Set window title
+title YouTube Downloader
+
+REM Check Python installation
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo.
+    echo ERROR: Python not found in system PATH
+    echo.
+    echo Please ensure Python is properly installed and added to PATH
+    echo Or use the YouTube Downloader.vbs launcher instead
+    echo.
+    pause
+    exit /b 1
+)
+
+REM Run the application
 python Downloadyt.py
 
-REM If Python is not in PATH, try the full path
-if errorlevel 1 (
-    "C:\Users\HP\AppData\Local\Programs\Python\Python315\python.exe" Downloadyt.py
-)
+REM This batch file will close automatically when the app closes
 
-REM Keep console open if there's an error
-if errorlevel 1 (
-    pause
-)

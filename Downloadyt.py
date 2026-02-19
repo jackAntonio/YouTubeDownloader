@@ -5,6 +5,25 @@ import threading
 import os
 from pathlib import Path
 
+# ===== FIND FFMPEG INSTALLATION =====
+def find_ffmpeg():
+    """Locate FFmpeg binary or use system PATH"""
+    # Common FFmpeg locations
+    possible_locations = [
+        Path.home() / "Downloads" / "ffmpeg_install" / "ffmpeg_bin" / "ffmpeg.exe",
+        Path("C:/ffmpeg/ffmpeg.exe"),
+        Path("C:/Program Files/ffmpeg/bin/ffmpeg.exe"),
+    ]
+    
+    for ffmpeg_path in possible_locations:
+        if ffmpeg_path.exists():
+            return str(ffmpeg_path.parent)
+    
+    # Return None to use system PATH
+    return None
+
+FFMPEG_PATH = find_ffmpeg()
+
 # ===== COLOR SCHEME (YouTube Dark Theme) =====
 BG_PRIMARY = "#0f0f0f"      # Dark background
 BG_SECONDARY = "#181818"    # Slightly lighter background
@@ -255,37 +274,43 @@ class YouTubeDownloaderApp:
         try:
             format_choice = self.format_var.get()
             
+            # Check if FFmpeg is required and available
+            if format_choice == "MP3 (Audio)" and not FFMPEG_PATH:
+                raise Exception("FFmpeg not found. Install it using: python install_ffmpeg.py")
+            # Base yt-dlp options
+            base_opts = {
+                'quiet': False,
+                'no_warnings': False,
+                'progress_hooks': [self.progress_hook],
+                'outtmpl': os.path.join(self.download_path, '%(title)s.%(ext)s'),
+            }
+            
+            # Add FFmpeg path if found
+            if FFMPEG_PATH:
+                base_opts['ffmpeg_location'] = FFMPEG_PATH
+            
             # Configure yt-dlp options based on format
             if format_choice == "MP3 (Audio)":
-                ydl_opts = {
+                ydl_opts = base_opts.copy()
+                ydl_opts.update({
                     'format': 'bestaudio/best',
                     'postprocessors': [{
                         'key': 'FFmpegExtractAudio',
                         'preferredcodec': 'mp3',
                         'preferredquality': '192',
                     }],
-                    'outtmpl': os.path.join(self.download_path, '%(title)s.%(ext)s'),
-                    'quiet': False,
-                    'no_warnings': False,
-                    'progress_hooks': [self.progress_hook],
-                }
+                })
             elif format_choice == "Best Quality":
-                ydl_opts = {
+                ydl_opts = base_opts.copy()
+                ydl_opts.update({
                     'format': 'bestvideo+bestaudio/best',
                     'merge_output_format': 'mp4',
-                    'outtmpl': os.path.join(self.download_path, '%(title)s.%(ext)s'),
-                    'quiet': False,
-                    'no_warnings': False,
-                    'progress_hooks': [self.progress_hook],
-                }
+                })
             else:  # MP4 (Video)
-                ydl_opts = {
+                ydl_opts = base_opts.copy()
+                ydl_opts.update({
                     'format': 'best[ext=mp4]/best',
-                    'outtmpl': os.path.join(self.download_path, '%(title)s.%(ext)s'),
-                    'quiet': False,
-                    'no_warnings': False,
-                    'progress_hooks': [self.progress_hook],
-                }
+                })
             
             # Download video
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
