@@ -26,7 +26,6 @@ class YouTubeDownloaderApp:
         
         # Configure theme
         ctk.set_appearance_mode("dark")
-        ctk.set_default_color_theme("red")
         
         # Configure main frame
         self.root.configure(fg_color=BG_PRIMARY)
