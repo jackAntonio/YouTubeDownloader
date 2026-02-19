@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Download YouTube videos as MP3, MP4, or best quality",
   "author": "GitHub Copilot",
-  "created": "2026-02-19T14:24:00.375491",
+  "created": "2026-02-19T16:47:51.525232",
   "requirements": [
     "Python 3.7+",
     "customtkinter",
