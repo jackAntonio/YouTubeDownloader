@@ -37,8 +37,8 @@ class YouTubeDownloaderApp:
     def __init__(self, root):
         self.root = root
         self.root.title("YouTube Downloader")
-        self.root.geometry("500x580")
-        self.root.resizable(False, False)
+        self.root.geometry("600x700")
+        self.root.resizable(True, True)
         
         # Center window on screen
         self.center_window()
@@ -68,7 +68,7 @@ class YouTubeDownloaderApp:
     def build_ui(self):
         """Build the entire UI"""
         # ===== HEADER =====
-        header_frame = ctk.CTkFrame(self.root, fg_color=BG_SECONDARY, height=70)
+        header_frame = ctk.CTkFrame(self.root, fg_color=BG_SECONDARY, height=80)
         header_frame.pack(fill="x", padx=0, pady=0)
         header_frame.pack_propagate(False)
         
@@ -92,6 +92,7 @@ class YouTubeDownloaderApp:
         # ===== MAIN CONTENT FRAME =====
         content_frame = ctk.CTkFrame(self.root, fg_color=BG_PRIMARY)
         content_frame.pack(fill="both", expand=True, padx=20, pady=20)
+        content_frame.grid_rowconfigure(7, weight=1)  # Spacer row to push content up
         
         # URL Input Section
         url_label = ctk.CTkLabel(
@@ -142,9 +143,9 @@ class YouTubeDownloaderApp:
             text="",
             font=("Arial", 10),
             text_color=TEXT_GRAY,
-            wraplength=400
+            wraplength=500
         )
-        self.title_label.pack(anchor="w", pady=(0, 15))
+        self.title_label.pack(anchor="w", pady=(0, 15), fill="x", padx=(0, 10))
         
         # Progress Bar Section
         progress_label = ctk.CTkLabel(
