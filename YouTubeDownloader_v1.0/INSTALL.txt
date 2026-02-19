@@ -1,0 +1,82 @@
+╔═══════════════════════════════════════════════════════════════╗
+║         YouTube Downloader - Installation Instructions      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🚀 QUICK START:
+
+1. Double-click:  "YouTube Downloader.vbs"
+   (Application launches without console window)
+
+OR
+
+2. Double-click:  "YouTube Downloader.bat"
+   (Application with visible console for debugging)
+
+
+📋 REQUIREMENTS:
+
+✓ Python 3.7+ (download from python.org if needed)
+✓ Internet connection
+
+
+🔧 FIRST TIME SETUP:
+
+1. Install FFmpeg (required for MP3 conversion):
+   - Double-click:  "INSTALL_FFMPEG.bat"
+   
+   OR
+   
+   - Open Command Prompt in this folder
+   - Run: python install_ffmpeg.py
+
+2. Then launch the app as described above
+
+
+📂 FOLDER CONTENTS:
+
+├── Downloadyt.py                 Main application
+├── YouTube Downloader.vbs        Launcher (no console)
+├── YouTube Downloader.bat        Launcher (with console)
+├── INSTALL_FFMPEG.bat            FFmpeg installer
+├── install_ffmpeg.py             FFmpeg Python installer
+├── create_icon.py                Icon creator
+├── README.md                      Full documentation
+└── INSTALL.txt                   This file
+
+
+⚠️ TROUBLESHOOTING:
+
+❌ "Python not found"
+   → Install Python from python.org
+   → Make sure to check "Add Python to PATH"
+
+❌ "FFmpeg not found" (when converting to MP3)
+   → Run: python install_ffmpeg.py
+
+❌ "Module not found"
+   → Open Command Prompt in this folder
+   → Run: pip install customtkinter yt-dlp
+
+✅ For more help, see README.md
+
+
+🌐 WEB RESOURCES:
+
+Python:        https://python.org
+CustomTkinter: https://github.com/TomSchimansky/CustomTkinter
+yt-dlp:        https://github.com/yt-dlp/yt-dlp
+FFmpeg:        https://ffmpeg.org
+
+
+📝 VERSION INFO:
+
+App:      YouTube Downloader v1.0
+Created:  2026-02-19
+License:  Free to use and distribute
+
+
+═══════════════════════════════════════════════════════════════
+
+Need help? Check README.md or visit the project repository.
+
+═══════════════════════════════════════════════════════════════

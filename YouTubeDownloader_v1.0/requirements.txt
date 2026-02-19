@@ -1,0 +1,4 @@
+# YouTube Downloader Dependencies
+customtkinter>=5.0.0
+yt-dlp>=2024.0.0
+Pillow>=10.0.0  # Optional: for icon creation

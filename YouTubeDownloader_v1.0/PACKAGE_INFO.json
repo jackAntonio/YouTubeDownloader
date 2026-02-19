@@ -1,0 +1,21 @@
+{
+  "name": "YouTube Downloader",
+  "version": "1.0.0",
+  "description": "Download YouTube videos as MP3, MP4, or best quality",
+  "author": "GitHub Copilot",
+  "created": "2026-02-19T14:24:00.375491",
+  "requirements": [
+    "Python 3.7+",
+    "customtkinter",
+    "yt-dlp",
+    "FFmpeg (optional)"
+  ],
+  "features": [
+    "Download as MP3 (audio only)",
+    "Download as MP4 (video)",
+    "Download best quality (video+audio merged)",
+    "Progress bar",
+    "Video title preview",
+    "Custom output folder"
+  ]
+}
